@@ -1,10 +1,12 @@
 # MyNotes
 
-A standalone Linux desktop note-taking app with a glassmorphism UI.
+A standalone Linux desktop note-taking app with a modern glassmorphism UI, dark mode, and Markdown support.
 
 ## Features
 
 *   **Glassmorphism UI**: Transparent, blurred background (dependent on compositor).
+*   **Dark Mode**: Built-in dark theme for a modern look.
+*   **Markdown Support**: Syntax highlighting for Markdown editing.
 *   **Simple Layout**: Vertical sidebar for notes, large text area for writing.
 *   **Persistence**: Notes are saved as JSON files in `~/.config/mynotes`.
 *   **Auto-save**: Notes are saved automatically as you type and on exit.
@@ -14,21 +16,22 @@ A standalone Linux desktop note-taking app with a glassmorphism UI.
 *   Python 3
 *   GTK4
 *   PyGObject
+*   GtkSourceView 5
 
 ## Installation
 
 1.  **Install System Dependencies**:
     *   **Ubuntu/Debian**:
         ```bash
-        sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 libgirepository1.0-dev libcairo2-dev
+        sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-4.0 gir1.2-gtksource-5 libgirepository1.0-dev libcairo2-dev
         ```
     *   **Fedora**:
         ```bash
-        sudo dnf install python3-gobject gtk4 gobject-introspection-devel cairo-gobject-devel
+        sudo dnf install python3-gobject gtk4 gtksourceview5 gobject-introspection-devel cairo-gobject-devel
         ```
     *   **Arch**:
         ```bash
-        sudo pacman -S python-gobject gtk4
+        sudo pacman -S python-gobject gtk4 gtksourceview5
         ```
 
 2.  **Install Python Dependencies**:

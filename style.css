@@ -1,7 +1,7 @@
-/* Glassmorphism Effect */
+/* Modern Dark Glassmorphism Effect */
 window.glass-window {
-    background-color: rgba(30, 30, 30, 0.7); /* Semi-transparent dark background */
-    color: #ffffff;
+    background-color: rgba(30, 30, 36, 0.85); /* Slightly darker, blue-ish tint */
+    color: #eeeeee;
 }
 
 /* Make child widgets transparent so the window background shows through */
@@ -12,54 +12,83 @@ window.glass-window > paned {
 
 /* Sidebar Styling */
 listbox.sidebar {
-    background-color: rgba(0, 0, 0, 0.3);
-    border-right: 1px solid rgba(255, 255, 255, 0.1);
+    background-color: rgba(0, 0, 0, 0.2);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 listbox.sidebar row {
-    padding: 5px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 12px;
+    margin: 4px 8px;
+    border-radius: 8px; /* Modern rounding */
+    border: none; /* Cleaner look */
     background-color: transparent;
-    color: #cccccc;
-    transition: background-color 200ms;
+    color: #bbbbbb;
+    transition: all 200ms ease-in-out;
 }
 
 listbox.sidebar row:selected {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.15);
     color: #ffffff;
+    font-weight: bold;
 }
 
 listbox.sidebar row:hover {
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Text View Styling */
 textview {
     background-color: transparent;
-    color: #ffffff;
+    color: #f0f0f0;
     caret-color: #ffffff;
     font-family: 'Monospace';
-    font-size: 14px;
+    font-size: 15px;
 }
 
 textview text {
     background-color: transparent;
 }
 
-/* Header Bar */
+/* Header Bar - Modern Look */
 headerbar {
-    background-color: rgba(40, 40, 40, 0.8);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    min-height: 40px;
+    background-color: rgba(40, 42, 54, 0.9);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    min-height: 46px;
 }
 
+headerbar windowcontrols {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+
+/* Buttons */
 button {
-    background-color: rgba(255, 255, 255, 0.1);
+    background-color: rgba(255, 255, 255, 0.08);
     color: white;
     border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    margin: 4px;
     box-shadow: none;
+    transition: background-color 200ms;
 }
 
 button:hover {
+    background-color: rgba(255, 255, 255, 0.15);
+}
+
+button:active {
+    background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Scrollbars */
+scrollbar slider {
+    min-width: 6px;
+    min-height: 6px;
+    border-radius: 6px;
     background-color: rgba(255, 255, 255, 0.2);
+}
+
+scrollbar slider:hover {
+    background-color: rgba(255, 255, 255, 0.4);
 }

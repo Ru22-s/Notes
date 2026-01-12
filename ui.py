@@ -1,6 +1,16 @@
 import gi
 gi.require_version('Gtk', '4.0')
 gi.require_version('Gdk', '4.0')
+
+# Try to import GtkSource, fallback to standard TextView if not present (handled in exception or check)
+HAS_GTKSOURCE = False
+try:
+    gi.require_version('GtkSource', '5')
+    from gi.repository import GtkSource
+    HAS_GTKSOURCE = True
+except (ValueError, ImportError):
+    print("GtkSourceView not found, falling back to standard TextView.")
+
 from gi.repository import Gtk, Gdk, GLib, Pango
 
 from notes_manager import NotesManager
@@ -10,13 +20,16 @@ class MainWindow(Gtk.ApplicationWindow):
         super().__init__(application=app, title="MyNotes")
         self.set_default_size(800, 600)
 
+        # Force Dark Theme preference
+        settings = Gtk.Settings.get_default()
+        settings.set_property("gtk-application-prefer-dark-theme", True)
+
         # Initialize Data Manager
         self.notes_manager = NotesManager()
         self.current_note = None
         self.save_timeout_id = None
 
         # Cache notes in memory to avoid constant disk I/O
-        # Dictionary mapping note_id -> note dict
         self.notes_cache = {}
 
         # Setup UI
@@ -71,7 +84,15 @@ class MainWindow(Gtk.ApplicationWindow):
 
         # Content Area (Right)
         content_scroll = Gtk.ScrolledWindow()
-        self.text_view = Gtk.TextView()
+
+        if HAS_GTKSOURCE:
+            self.text_buffer = GtkSource.Buffer()
+            self.text_view = GtkSource.View.new_with_buffer(self.text_buffer)
+            self._setup_markdown_highlighting()
+        else:
+            self.text_view = Gtk.TextView()
+            self.text_buffer = self.text_view.get_buffer()
+
         self.text_view.set_wrap_mode(Gtk.WrapMode.WORD)
         self.text_view.set_top_margin(20)
         self.text_view.set_bottom_margin(20)
@@ -79,11 +100,25 @@ class MainWindow(Gtk.ApplicationWindow):
         self.text_view.set_right_margin(20)
 
         # Connect buffer changed signal
-        self.text_buffer = self.text_view.get_buffer()
         self.text_buffer.connect("changed", self.on_text_changed)
 
         content_scroll.set_child(self.text_view)
         paned.set_end_child(content_scroll)
+
+    def _setup_markdown_highlighting(self):
+        lm = GtkSource.LanguageManager.get_default()
+        lang = lm.get_language("markdown")
+        if lang:
+            self.text_buffer.set_language(lang)
+
+        sm = GtkSource.StyleSchemeManager.get_default()
+        # Try to find a dark scheme
+        scheme = sm.get_scheme("oblivion") or sm.get_scheme("classic-dark")
+        if scheme:
+            self.text_buffer.set_style_scheme(scheme)
+
+        # Optional: Enable line numbers or other source view features
+        self.text_view.set_show_line_numbers(False)
 
     def _load_notes(self):
         # Clear existing items
