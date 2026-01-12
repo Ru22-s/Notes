@@ -1,0 +1,65 @@
+/* Glassmorphism Effect */
+window.glass-window {
+    background-color: rgba(30, 30, 30, 0.7); /* Semi-transparent dark background */
+    color: #ffffff;
+}
+
+/* Make child widgets transparent so the window background shows through */
+window.glass-window > box,
+window.glass-window > paned {
+    background-color: transparent;
+}
+
+/* Sidebar Styling */
+listbox.sidebar {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+listbox.sidebar row {
+    padding: 5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    background-color: transparent;
+    color: #cccccc;
+    transition: background-color 200ms;
+}
+
+listbox.sidebar row:selected {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+}
+
+listbox.sidebar row:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+/* Text View Styling */
+textview {
+    background-color: transparent;
+    color: #ffffff;
+    caret-color: #ffffff;
+    font-family: 'Monospace';
+    font-size: 14px;
+}
+
+textview text {
+    background-color: transparent;
+}
+
+/* Header Bar */
+headerbar {
+    background-color: rgba(40, 40, 40, 0.8);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    min-height: 40px;
+}
+
+button {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: white;
+    border: none;
+    box-shadow: none;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
